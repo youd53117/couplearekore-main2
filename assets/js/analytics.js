@@ -81,9 +81,15 @@
         .trim()
         .slice(0, 120);
 
+      var destHost = "";
+      try {
+        destHost = new URL(href, window.location.origin).hostname.toLowerCase();
+      } catch (_e2) {}
+
       var payload = {
         article_slug: getArticleSlug(),
         link_text: linkText || "(no-text)",
+        destination_host: destHost || "rakuten.co.jp",
         target_url: href.slice(0, 500),
         transport_type: "beacon",
       };
