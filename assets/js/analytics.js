@@ -19,7 +19,9 @@
     "books.rakuten.co.jp",
     "a.r10.to",
     "rakuten.co.jp",
+    "px.a8.net",
     "rpx.a8.net",
+    "a8.net",
   ];
 
   function getArticleSlug() {
