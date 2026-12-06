@@ -1,0 +1,287 @@
+/* ==========================================================================
+   couple-arekore.com — Editorial Motion & Micro-Interaction Layer
+   1. Top Page Curtain Reveal (~1.0s, sessionStorage once per session)
+   2. Article LP Blur-to-Sharp First-View Fade (0.6s, zero loading delay)
+   3. Masked Heading Reveal & 0.08s Staggered Card Slide (IntersectionObserver)
+   4. Unified Black CTA Shimmer & Arrow Slide Micro-Interactions
+   ========================================================================== */
+
+:root {
+    --ca-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ca-ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* ==========================================================================
+   1. TOP PAGE FAST CURTAIN REVEAL (~1.0s, 1st session visit only)
+   ========================================================================== */
+.ca-curtain-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    pointer-events: none;
+}
+
+html.ca-curtain-active .ca-curtain-overlay {
+    display: block;
+}
+
+.ca-curtain-panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 50.5%;
+    background-color: #1A1816;
+    will-change: transform;
+    transition: transform 0.6s var(--ca-ease-curtain);
+}
+
+.ca-curtain-top {
+    top: 0;
+    border-bottom: 1px solid rgba(197, 180, 158, 0.28);
+}
+
+.ca-curtain-bottom {
+    bottom: 0;
+}
+
+.ca-curtain-brand {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 1.5rem;
+    opacity: 0;
+    transform: translateY(6px);
+    animation: caCurtainBrandIn 0.38s var(--ca-ease-out) 0.03s forwards;
+    transition: opacity 0.28s ease, transform 0.35s var(--ca-ease-out);
+}
+
+.ca-curtain-brand-jp {
+    font-family: "Shippori Mincho", "Noto Serif JP", serif;
+    font-size: clamp(1.25rem, 3.5vw, 1.75rem);
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    color: #FAF8F4;
+    margin-bottom: 0.45rem;
+}
+
+.ca-curtain-brand-en {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.32em;
+    color: #C5B49E;
+    text-transform: uppercase;
+}
+
+@keyframes caCurtainBrandIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+html.ca-curtain-opening .ca-curtain-top {
+    transform: translateY(-102%);
+}
+
+html.ca-curtain-opening .ca-curtain-bottom {
+    transform: translateY(102%);
+}
+
+html.ca-curtain-opening .ca-curtain-brand {
+    opacity: 0 !important;
+    transform: translateY(-6px) scale(0.985) !important;
+}
+
+/* ==========================================================================
+   2. ARTICLE LP: 0.6s BLUR-TO-SHARP FIRST-VIEW FADE (ZERO WAIT)
+   ========================================================================== */
+body.is-article-page .fade-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+}
+
+body.is-article-page > header,
+body.is-article-page > main > header:first-child {
+    animation: caBlurToSharp 0.6s var(--ca-ease-out) both;
+    will-change: opacity, filter, transform;
+}
+
+body.is-article-page > main > section:first-child,
+body.is-article-page > main > div:first-child,
+body.is-article-page > main > article:first-of-type .editorial-media-wrap {
+    animation: caBlurToSharp 0.6s var(--ca-ease-out) 0.08s both;
+    will-change: opacity, filter, transform;
+}
+
+@keyframes caBlurToSharp {
+    0% {
+        opacity: 0;
+        filter: blur(10px);
+        transform: translateY(8px) scale(1.012);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ==========================================================================
+   3. SCROLL-LINKED MASKED HEADINGS & STAGGERED SLIDE CARDS
+   ========================================================================== */
+.ca-mask-clip {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+}
+
+html.ca-motion-ready .ca-mask-clip > .ca-mask-inner {
+    display: block;
+    opacity: 0;
+    transform: translateY(105%);
+    will-change: transform, opacity;
+    transition:
+        transform 0.72s var(--ca-ease-out),
+        opacity 0.55s ease;
+}
+
+html.ca-motion-ready .ca-mask-clip.is-visible > .ca-mask-inner {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+html.ca-motion-ready .ca-stagger-item {
+    opacity: 0;
+    transform: translateY(22px);
+    will-change: transform, opacity;
+    transition:
+        opacity 0.68s var(--ca-ease-out) var(--ca-stagger-delay, 0s),
+        transform 0.68s var(--ca-ease-out) var(--ca-stagger-delay, 0s),
+        border-color 0.45s var(--ca-ease-out),
+        box-shadow 0.45s var(--ca-ease-out);
+}
+
+html.ca-motion-ready .ca-stagger-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   4. UNIFIED BLACK CTA BUTTON SHIMMER & ARROW MICRO-INTERACTIONS
+   ========================================================================== */
+.editorial-cta-black,
+.comparison-cta-btn,
+.xmas-quick-link,
+a.bg-black {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.editorial-cta-black::before,
+.comparison-cta-btn::before,
+.xmas-quick-link::before,
+a.bg-black::before {
+    content: "";
+    position: absolute;
+    top: -10%;
+    bottom: -10%;
+    left: 0;
+    width: 56%;
+    background: linear-gradient(
+        108deg,
+        rgba(255, 255, 255, 0) 20%,
+        rgba(255, 255, 255, 0.34) 48%,
+        rgba(213, 196, 173, 0.26) 54%,
+        rgba(255, 255, 255, 0) 80%
+    );
+    transform: translateX(-160%) skewX(-18deg);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.editorial-cta-black:hover::before,
+.editorial-cta-black:focus-visible::before,
+.editorial-cta-black:active::before,
+.editorial-cta-black.ca-cta-glint::before,
+.comparison-cta-btn:hover::before,
+.comparison-cta-btn:focus-visible::before,
+.comparison-cta-btn:active::before,
+.xmas-quick-link:hover::before,
+.xmas-quick-link:focus-visible::before,
+a.bg-black:hover::before,
+a.bg-black:focus-visible::before {
+    animation: caCtaShimmerSweep 0.78s var(--ca-ease-out) forwards;
+}
+
+@keyframes caCtaShimmerSweep {
+    0% {
+        transform: translateX(-160%) skewX(-18deg);
+    }
+    100% {
+        transform: translateX(310%) skewX(-18deg);
+    }
+}
+
+/* Smooth Arrow Icon Slide on Hover / Tap */
+.editorial-cta-black i,
+.comparison-cta-btn i,
+.xmas-quick-link i,
+a.bg-black i,
+.magazine-card .fa-arrow-right {
+    display: inline-block;
+    transition: transform 0.32s var(--ca-ease-out);
+}
+
+.editorial-cta-black:hover i.fa-arrow-up-right-from-square,
+.editorial-cta-black:active i.fa-arrow-up-right-from-square,
+.comparison-cta-btn:hover i.fa-arrow-up-right-from-square,
+.xmas-quick-link:hover i.fa-arrow-up-right-from-square,
+a.bg-black:hover i.fa-arrow-up-right-from-square {
+    transform: translate(3.5px, -1.5px);
+}
+
+.editorial-cta-black:hover i.fa-arrow-right,
+a.bg-black:hover i.fa-arrow-right,
+.magazine-card:hover .fa-arrow-right {
+    transform: translateX(4px);
+}
+
+.editorial-cta-black:active,
+.comparison-cta-btn:active,
+.xmas-quick-link:active {
+    transform: scale(0.992);
+}
+
+/* ==========================================================================
+   5. ACCESSIBILITY: REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    .ca-curtain-overlay {
+        display: none !important;
+    }
+    body.is-article-page > header,
+    body.is-article-page > main > header:first-child,
+    body.is-article-page > main > section:first-child,
+    body.is-article-page > main > div:first-child,
+    body.is-article-page > main > article:first-of-type .editorial-media-wrap {
+        animation: none !important;
+        filter: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    html.ca-motion-ready .ca-mask-clip > .ca-mask-inner,
+    html.ca-motion-ready .ca-stagger-item {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}

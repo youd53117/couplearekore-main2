@@ -27,8 +27,8 @@
 
 ## 2. 共通デザインシステム（`<head>`・タイポグラフィ・パーツ）
 
-### 2.1 `<head>` 共通テンプレート
-新規記事は必ず以下をベースにし、`<title>` と `<meta name="description">` のみを記事固有に差し替える。
+### 2.1 `<head>` 共通テンプレート（ラグジュアリーWebマガジン仕様）
+新規記事は必ず以下をベースにし、`<title>`・`<meta name="description">`・OGPタグを記事固有に差し替える。
 
 ```html
 <!DOCTYPE html>
@@ -41,65 +41,48 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Kiwi+Maru:wght@400;500&family=Noto+Serif+JP:wght@300;400;500;600;700&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@300;400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/editorial-motion.css">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Zen Kaku Gothic New"', 'sans-serif'],
-                        serif: ['"Noto Serif JP"', 'serif'],
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        serif: ['"Shippori Mincho"', '"Noto Serif JP"', 'serif'],
                         english: ['"Cormorant Garamond"', 'serif'],
-                        title: ['"Kiwi Maru"', 'serif'],
                     },
                     colors: {
+                        ecru: '#FAF8F4',
+                        charcoal: '#1E1C1A',
+                        warmgray: '#6E685F',
+                        warmbeige: '#B8A389',
+                        rosebeige: '#C8968A',
+                        infobox: '#F4F0EA',
                         black: '#111111',
-                        gray: {
-                            50: '#fafafa',
-                            100: '#f5f5f5',
-                            900: '#1a1a1a',
-                        }
                     }
                 }
             }
         }
     </script>
-    <style>
-        html { scroll-behavior: smooth; }
-        .fade-in { animation: fadeIn 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards; opacity: 0; transform: translateY(20px); }
-        .delay-1 { animation-delay: 0.3s; }
-        .delay-2 { animation-delay: 0.6s; }
-        @keyframes fadeIn {
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .img-zoom { transition: transform 0.6s ease; }
-        .group:hover .img-zoom { transform: scale(1.05); }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease-out;
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
+    <script src="assets/js/analytics.js" defer></script>
+    <script src="assets/js/editorial-motion.js" defer></script>
 </head>
-<body class="bg-gray-50 text-black font-sans antialiased selection:bg-black selection:text-white">
+<body class="is-article-page bg-ecru text-charcoal font-sans antialiased selection:bg-charcoal selection:text-white">
 ```
 
-### 2.2 フォント・カラー使い分け表
+### 2.2 フォント・カラー・モーション使い分け表
 | 用途 | クラス / カラーコード | 備考 |
 | :--- | :--- | :--- |
-| サイトロゴ | `font-title` (`Kiwi Maru`) | 「カップルあれこれ」専用 |
-| 英字ナビ・バッジ・コピーライト | `font-english` (`Cormorant Garamond`) | セクション見出しは `italic` |
-| `h1` / `h2` / `h3` / 年月メタ | `font-serif` (`Noto Serif JP`) | 和文見出しの品格を担保 |
-| 本文・ボタン・注釈 | `font-sans` (`Zen Kaku Gothic New`) | `body` デフォルト |
-| ページ背景 / カード背景 | `bg-gray-50` (`#fafafa`) / `bg-white` | 画像余白や補足枠は `bg-gray-100` |
-| **価格表示のみ** | `text-[#bf0000]` | **CTAボタンでの赤色使用は禁止** |
-| **詳細CTAボタン（全記事共通）** | `bg-black hover:bg-gray-800 text-white` | リンク先が楽天・公式問わず黒 `#111111` ベース統一 |
+| サイトロゴ・`h1`・`h2`・`.spot-title` | `font-serif` (`Shippori Mincho` / `Noto Serif JP`) | 上品な明朝体でブランドメディアの品格を担保 |
+| 英字ナビ・`SPOT 01` バッジ・コピーライト | `font-en-label` (`Cormorant Garamond`) | 欧文アクセント（`letter-spacing: 0.2em`） |
+| 本文・スペック・比較表 | `font-sans` (`Noto Sans JP`) | 可読性重視（`line-height: 1.92〜1.98`） |
+| ページ背景 / カード背景 | `bg-ecru` (`#FAF8F4`) / `bg-white` | スペック枠は `bg-infobox` (`#F4F0EA`) |
+| **価格表示のみ** | `.editorial-price` (`#9E473D`) | **CTAボタンでの赤色使用は禁止** |
+| **詳細CTAボタン（全記事共通）** | `.editorial-cta-black` / `.comparison-cta-btn` | 黒 `#111111` 統一＋ホバー時シマー＆矢印スライド |
+| **モーション演出** | `editorial-motion.css` + `editorial-motion.js` | 記事LP 0.6s Blur-to-Sharp・見出しMasked Reveal・0.08s時間差カード表示 |
 
 ### 2.3 共通パーツ（ナビゲーション・PR表記・フッター）
 - **ナビゲーションバー**:

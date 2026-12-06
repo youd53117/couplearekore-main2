@@ -8,16 +8,17 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@300;400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/editorial-motion.css">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
                         sans: ['"Noto Sans JP"', 'sans-serif'],
-                        serif: ['"Noto Serif JP"', 'serif'],
+                        serif: ['"Shippori Mincho"', '"Noto Serif JP"', 'serif'],
                         english: ['"Cormorant Garamond"', 'serif'],
                     },
                     colors: {
@@ -35,8 +36,9 @@
     </script>
     <!-- GA4 & Rakuten Affiliate Click Tracking -->
     <script src="assets/js/analytics.js" defer></script>
+    <script src="assets/js/editorial-motion.js" defer></script>
 </head>
-<body class="bg-ecru text-charcoal font-sans antialiased selection:bg-charcoal selection:text-white">
+<body class="is-article-page bg-ecru text-charcoal font-sans antialiased selection:bg-charcoal selection:text-white">
 
     <!-- ナビゲーションバー -->
     <nav class="editorial-nav sticky top-0 z-50 py-4 md:py-5">
