@@ -5,6 +5,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>カップルあれこれ | 公式Webマガジン — デート・記念日ディナー・ペアギフト特集</title>
     <meta name="description" content="2人の毎日をもっと特別に。カップルあれこれ公式Webマガジンでは、記念日ディナー、週末デートスポット、失敗しない誕生日・クリスマスギフト特集をお届けします。">
+    <link rel="canonical" href="https://couple-arekore.com/">
+
+    <!-- OGP / Twitter Card -->
+    <meta property="og:title" content="カップルあれこれ | 公式Webマガジン — デート・記念日ディナー・ペアギフト特集">
+    <meta property="og:description" content="2人の毎日をもっと特別に。カップルあれこれ公式Webマガジンでは、記念日ディナー、週末デートスポット、コスパ温泉宿、失敗しないペアギフト特集をお届けします。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://couple-arekore.com/">
+    <meta property="og:image" content="https://couple-arekore.com/maihama.jpg">
+    <meta property="og:site_name" content="カップルあれこれ | 公式Webマガジン">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="カップルあれこれ | 公式Webマガジン — デート・記念日ディナー・ペアギフト特集">
+    <meta name="twitter:description" content="2人の毎日をもっと特別に。記念日ディナー、週末デート、コスパ温泉宿、失敗しないペアギフト特集。">
+    <meta name="twitter:image" content="https://couple-arekore.com/maihama.jpg">
+
+    <!-- Structured Data: WebSite & Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://couple-arekore.com/#website",
+          "name": "カップルあれこれ | 公式Webマガジン",
+          "url": "https://couple-arekore.com/",
+          "description": "2人の毎日をもっと特別に。カップルあれこれ公式Webマガジンでは、記念日ディナー、週末デートスポット、コスパ温泉宿、失敗しないペアギフト特集をお届けします。",
+          "inLanguage": "ja",
+          "publisher": {
+            "@id": "https://couple-arekore.com/#organization"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://couple-arekore.com/#organization",
+          "name": "カップルあれこれ",
+          "url": "https://couple-arekore.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://couple-arekore.com/maihama.jpg"
+          },
+          "sameAs": [
+            "https://www.tiktok.com/@couplearekore"
+          ]
+        }
+      ]
+    }
+    </script>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -76,11 +122,12 @@
                 <span class="font-en-label text-[9px] md:text-[10px] text-warmgray tracking-[0.22em] -mt-1">COUPLE AREKORE MAGAZINE</span>
             </a>
 
-            <div class="flex items-center gap-4 md:gap-9 text-[11px] md:text-xs tracking-[0.18em] font-en-label text-charcoal">
-                <a href="#pickup" class="hover:text-warmgray transition">PICK UP</a>
+            <div class="flex items-center gap-3 sm:gap-5 md:gap-8 text-[11px] md:text-xs tracking-[0.16em] font-en-label text-charcoal whitespace-nowrap">
+                <a href="links.html" data-hub-link="index_nav_links" data-target-article="links.html" class="font-semibold hover:text-warmgray transition">LINKS</a>
+                <a href="#pickup" class="hidden sm:inline hover:text-warmgray transition">PICK UP</a>
                 <a href="#date" data-nav-filter="date" class="hover:text-warmgray transition">DATE</a>
                 <a href="#gift" data-nav-filter="gift" class="hover:text-warmgray transition">GIFT</a>
-                <a href="#dinner" data-nav-filter="dinner" class="hidden sm:inline hover:text-warmgray transition">DINNER</a>
+                <a href="#dinner" data-nav-filter="dinner" class="hidden md:inline hover:text-warmgray transition">DINNER</a>
                 <a href="#tips" class="hover:text-warmgray transition">MOVIE</a>
             </div>
 
@@ -94,9 +141,81 @@
     </nav>
 
     <!-- ============================================== -->
+    <!-- 1.5 TikTokで紹介した記事 1タップ即ジャンプ帯（初動離脱防止ハブ） -->
+    <!-- ============================================== -->
+    <section aria-labelledby="tiktok-quick-hub-heading" class="max-w-6xl mx-auto px-4 md:px-8 pt-4 md:pt-6">
+        <div class="bg-white border border-[#E6DFD5] rounded-[4px] p-3.5 md:p-5 shadow-[0_14px_36px_-28px_rgba(30,28,26,0.18)]">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#EFEAE2]">
+                <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-black text-white text-[10px] shrink-0">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </span>
+                    <h2 id="tiktok-quick-hub-heading" class="font-serif text-sm md:text-base text-charcoal leading-tight">
+                        TikTokで紹介した記事 <span class="text-[11px] md:text-xs font-sans text-warmgray font-normal ml-1">1タップで料金・予約ページへ</span>
+                    </h2>
+                </div>
+                <a href="links.html" data-hub-link="index_tiktok_strip_more" data-target-article="links.html" class="inline-flex items-center gap-1.5 text-[11px] md:text-xs font-semibold text-white bg-black hover:bg-gray-800 px-3 py-1.5 rounded-[3px] transition shrink-0">
+                    <span>全記事リンクまとめ (18件)</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2 md:gap-3">
+                <a href="article-winter-onsen5.html" data-hub-link="index_tiktok_strip" data-target-article="article-winter-onsen5.html" class="group flex items-center gap-2.5 p-2 rounded-[3px] bg-infobox/60 hover:bg-infobox border border-[#EAE5DD] hover:border-charcoal transition">
+                    <img src="winter-onsen.jpg" alt="1〜2万円コスパ温泉宿5選" class="w-11 h-11 rounded-[2px] object-cover shrink-0">
+                    <div class="min-w-0">
+                        <span class="text-[9.5px] text-warmgray block leading-none mb-1">1〜2万円・温泉</span>
+                        <span class="text-[11.5px] font-medium text-charcoal leading-snug line-clamp-2 group-hover:text-warmgray transition">コスパ最強おこもり温泉宿5選</span>
+                    </div>
+                </a>
+
+                <a href="article-tokyo-illumi5.html" data-hub-link="index_tiktok_strip" data-target-article="article-tokyo-illumi5.html" class="group flex items-center gap-2.5 p-2 rounded-[3px] bg-infobox/60 hover:bg-infobox border border-[#EAE5DD] hover:border-charcoal transition">
+                    <img src="tokyo-illumi.jpg" alt="全部0円！東京イルミ5選" class="w-11 h-11 rounded-[2px] object-cover shrink-0">
+                    <div class="min-w-0">
+                        <span class="text-[9.5px] text-warmgray block leading-none mb-1">入場無料・東京</span>
+                        <span class="text-[11.5px] font-medium text-charcoal leading-snug line-clamp-2 group-hover:text-warmgray transition">全部0円！東京イルミ5選</span>
+                    </div>
+                </a>
+
+                <a href="article-pair-necklace5.html" data-hub-link="index_tiktok_strip" data-target-article="article-pair-necklace5.html" class="group flex items-center gap-2.5 p-2 rounded-[3px] bg-infobox/60 hover:bg-infobox border border-[#EAE5DD] hover:border-charcoal transition">
+                    <img src="thekiss-2026-01nl-m.jpg" alt="THE KISSペアネックレス5選" class="w-11 h-11 rounded-[2px] object-cover shrink-0">
+                    <div class="min-w-0">
+                        <span class="text-[9.5px] text-warmgray block leading-none mb-1">サイズ不要</span>
+                        <span class="text-[11.5px] font-medium text-charcoal leading-snug line-clamp-2 group-hover:text-warmgray transition">THE KISSペアネックレス5選</span>
+                    </div>
+                </a>
+
+                <a href="article-nagoya.html" data-hub-link="index_tiktok_strip" data-target-article="article-nagoya.html" class="group flex items-center gap-2.5 p-2 rounded-[3px] bg-infobox/60 hover:bg-infobox border border-[#EAE5DD] hover:border-charcoal transition">
+                    <img src="nagoya.jpg" alt="名古屋ゴロゴロデート5選" class="w-11 h-11 rounded-[2px] object-cover shrink-0">
+                    <div class="min-w-0">
+                        <span class="text-[9.5px] text-warmgray block leading-none mb-1">名古屋・インドア</span>
+                        <span class="text-[11.5px] font-medium text-charcoal leading-snug line-clamp-2 group-hover:text-warmgray transition">名古屋ゴロゴロデート5選</span>
+                    </div>
+                </a>
+
+                <a href="article-thekiss-pair-ring.html" data-hub-link="index_tiktok_strip" data-target-article="article-thekiss-pair-ring.html" class="group flex items-center gap-2.5 p-2 rounded-[3px] bg-infobox/60 hover:bg-infobox border border-[#EAE5DD] hover:border-charcoal transition">
+                    <img src="thekiss-xmas-2026-ring.jpg" alt="THE KISSペアリング比較" class="w-11 h-11 rounded-[2px] object-cover shrink-0">
+                    <div class="min-w-0">
+                        <span class="text-[9.5px] text-warmgray block leading-none mb-1">ペアリング比較</span>
+                        <span class="text-[11.5px] font-medium text-charcoal leading-snug line-clamp-2 group-hover:text-warmgray transition">THE KISSペアリング徹底比較</span>
+                    </div>
+                </a>
+
+                <a href="article-boyfriend-xmas-gift5.html" data-hub-link="index_tiktok_strip" data-target-article="article-boyfriend-xmas-gift5.html" class="group flex items-center gap-2.5 p-2 rounded-[3px] bg-infobox/60 hover:bg-infobox border border-[#EAE5DD] hover:border-charcoal transition">
+                    <img src="xmas-gift-ilbisonte.jpg" alt="彼氏が喜ぶ名品ギフト5選" class="w-11 h-11 rounded-[2px] object-cover shrink-0">
+                    <div class="min-w-0">
+                        <span class="text-[9.5px] text-warmgray block leading-none mb-1">予算2万円・彼氏</span>
+                        <span class="text-[11.5px] font-medium text-charcoal leading-snug line-clamp-2 group-hover:text-warmgray transition">彼氏が本気で喜ぶギフト5選</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================== -->
     <!-- 2. 雑誌カバー風 エディトリアル・イントロ -->
     <!-- ============================================== -->
-    <header class="max-w-6xl mx-auto px-5 md:px-8 pt-8 md:pt-12 pb-6 md:pb-10 fade-in">
+    <header class="max-w-6xl mx-auto px-5 md:px-8 pt-6 md:pt-8 pb-6 md:pb-10 fade-in">
         <div class="bg-white border border-[#E6DFD5] rounded-[4px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-[0_24px_56px_-36px_rgba(30,28,26,0.18)]">
             <div class="lg:col-span-7 relative aspect-[16/11] lg:aspect-auto lg:min-h-[470px] overflow-hidden bg-infobox">
                 <div class="hero-slideshow" aria-label="カップルあれこれ 特集スライドショー">
@@ -792,6 +911,7 @@
                 2人の時間がもっと楽しくなるデート・ディナー・ギフトのアイデアをお届けします。
             </p>
             <div class="flex justify-center gap-6 text-xs text-warmgray mb-8">
+                <a href="links.html" data-hub-link="index_footer_links" data-target-article="links.html" class="hover:text-charcoal transition">LINKS</a>
                 <a href="#pickup" class="hover:text-charcoal transition">PICK UP</a>
                 <a href="#articles" class="hover:text-charcoal transition">ARTICLES</a>
                 <a href="https://www.tiktok.com/@couplearekore" target="_blank" rel="noopener noreferrer" class="hover:text-charcoal transition">TikTok</a>

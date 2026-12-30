@@ -66,7 +66,21 @@
     });
   }
 
-  // 2. Track Rakuten Affiliate Link Clicks across all pages
+  function extractTargetArticle(anchor, href) {
+    var explicitTarget = anchor.getAttribute("data-target-article");
+    if (explicitTarget) return explicitTarget.trim().slice(0, 120);
+    if (!href) return "(unknown)";
+    try {
+      var u = new URL(href, window.location.origin);
+      var seg = (u.pathname || "/").split("/").filter(Boolean).pop();
+      if (seg) return seg.slice(0, 120);
+      return u.hostname || "(unknown)";
+    } catch (_e) {
+      return href.slice(0, 120);
+    }
+  }
+
+  // 2. Track TikTok Hub & Affiliate Link Clicks across all pages
   document.addEventListener(
     "click",
     function (event) {
@@ -76,12 +90,28 @@
       if (!anchor) return;
 
       var href = anchor.getAttribute("href") || "";
-      if (!isRakutenAffiliateUrl(href)) return;
-
       var linkText = (anchor.innerText || anchor.getAttribute("aria-label") || anchor.getAttribute("title") || "")
         .replace(/\s+/g, " ")
         .trim()
         .slice(0, 120);
+
+      // 2a. TikTok Hub Quick-Jump Click Tracking (data-hub-link)
+      if (anchor.hasAttribute("data-hub-link")) {
+        var hubSource = (anchor.getAttribute("data-hub-link") || "").trim() || getArticleSlug();
+        var hubPayload = {
+          hub_source: hubSource,
+          target_article: extractTargetArticle(anchor, href),
+          link_text: linkText || "(no-text)",
+          page_slug: getArticleSlug(),
+          transport_type: "beacon",
+        };
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "tiktok_hub_click", hubPayload);
+        }
+      }
+
+      // 2b. Rakuten / A8 Affiliate Click Tracking
+      if (!isRakutenAffiliateUrl(href)) return;
 
       var destHost = "";
       try {
